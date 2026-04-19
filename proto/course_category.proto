@@ -1,0 +1,40 @@
+syntax = "proto3";
+
+package pb;
+
+option go_package = "internal/pb";
+
+message Blank {}
+
+message Category {
+  string id          = 1;
+  string name        = 2;
+  string description = 3;
+}
+
+message CreateCategoryRequest {
+  string name        = 1;
+  string description = 2;
+}
+
+message CategoryList {
+  repeated Category categories = 1;
+}
+
+message CategoryGetRequest {
+  string id = 1;
+}
+
+// CategoryService provides operations for managing course categories
+service CategoryService {
+  // CreateCategory creates a new course category with the provided name and description
+  rpc CreateCategory(CreateCategoryRequest) returns (Category) {}
+  // CreateCategoryStream creates categories using bidirectional streaming requests and responses
+  rpc CreateCategoryStream(stream CreateCategoryRequest) returns (CategoryList) {}
+  // CreateCategoryStreamBidirectional creates categories and returns created categories through bidirectional streaming
+  rpc CreateCategoryStreamBidirectional(stream CreateCategoryRequest) returns (stream Category) {}
+  // ListCategories retrieves all available course categories
+  rpc ListCategories(Blank) returns (CategoryList) {}
+  // GetCategory retrieves a category by its ID
+  rpc GetCategory(CategoryGetRequest) returns (Category) {}
+}
